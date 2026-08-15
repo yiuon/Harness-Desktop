@@ -99,16 +99,13 @@ jobs:
           path: release-assets
           merge-multiple: true
 
-      - name: Create or update draft release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        shell: bash
-        run: |
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" release-assets/* --clobber
-          else
-            gh release create "$GITHUB_REF_NAME" release-assets/* \
-              --title "Harness Desktop $GITHUB_REF_NAME" \
-              --generate-notes \
-              --draft
-          fi
+      - name: Create draft release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Harness Desktop ${{ github.ref_name }}
+          tag_name: ${{ github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          files: release-assets/*
+          generate_release_notes: true
+          draft: true
+          fail_on_unmatched_files: true
