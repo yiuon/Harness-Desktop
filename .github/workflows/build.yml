@@ -107,5 +107,5 @@ jobs:
           target_commitish: ${{ github.sha }}
           files: release-assets/*
           generate_release_notes: true
-          draft: true
+          draft: false
           fail_on_unmatched_files: true
