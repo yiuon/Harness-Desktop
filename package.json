@@ -1,0 +1,112 @@
+{
+  "name": "harness-desktop",
+  "version": "0.1.0",
+  "description": "Unofficial Windows and macOS desktop wrapper for DeepSeek Harness",
+  "private": true,
+  "main": "src/main.cjs",
+  "author": "Harness Desktop",
+  "license": "MIT",
+  "scripts": {
+    "prepare:runtime": "node scripts/prepare-runtime.mjs",
+    "icon:mac": "bash scripts/build-mac-icon.sh",
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis --x64",
+    "build:mac:x64": "electron-builder --mac dmg --x64",
+    "build:mac:arm64": "electron-builder --mac dmg --arm64",
+    "smoke:packaged": "node scripts/smoke-packaged.mjs"
+  },
+  "devDependencies": {
+    "electron": "43.4.0",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "io.github.unofficial.harness-desktop",
+    "productName": "Harness Desktop",
+    "asar": true,
+    "afterPack": "scripts/after-pack.cjs",
+    "files": [
+      "src/**/*",
+      "resources/icon.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "vendor/runtime",
+        "to": "runtime"
+      },
+      {
+        "from": "vendor/harness",
+        "to": "harness",
+        "filter": [
+          "package.json",
+          "package-lock.json"
+        ]
+      },
+      {
+        "from": "vendor/harness/node_modules",
+        "to": "harness/node_modules",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "resources/licenses",
+        "to": "licenses"
+      },
+      {
+        "from": "LICENSE",
+        "to": "licenses/Harness-Desktop-MIT.txt"
+      }
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "artifactName": "Harness-Desktop-${version}-${arch}-Setup.${ext}",
+    "win": {
+      "signAndEditExecutable": false,
+      "icon": "resources/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "executableName": "HarnessDesktop"
+    },
+    "mac": {
+      "artifactName": "Harness-Desktop-${version}-macOS-${arch}.${ext}",
+      "category": "public.app-category.developer-tools",
+      "icon": "resources/icon.icns",
+      "identity": null,
+      "notarize": false,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "dmg": {
+      "title": "Harness Desktop ${version}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Harness Desktop",
+      "installerIcon": "resources/icon.ico",
+      "uninstallerIcon": "resources/icon.ico",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "allowScripts": {
+    "electron-winstaller@5.4.0": true
+  }
+}

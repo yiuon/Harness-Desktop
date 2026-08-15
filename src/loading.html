@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'" />
+    <title>Harness Desktop</title>
+    <style>
+      :root { color-scheme: dark; font-family: Inter, "Segoe UI", sans-serif; }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0f1115; color: #edf2f7; }
+      main { width: min(440px, calc(100vw - 64px)); text-align: center; }
+      .mark { display: block; width: 76px; height: 76px; margin: 0 auto 24px; filter: drop-shadow(0 18px 28px rgba(48, 111, 255, .34)); }
+      h1 { margin: 0 0 10px; font-size: 23px; font-weight: 650; }
+      p { margin: 0; color: #98a2b3; font-size: 14px; }
+      .bar { height: 3px; margin-top: 28px; overflow: hidden; border-radius: 99px; background: #252a35; }
+      .bar::after { content: ""; display: block; width: 42%; height: 100%; border-radius: inherit; background: #6687ff; animation: loading 1.2s ease-in-out infinite; }
+      @keyframes loading { from { transform: translateX(-110%); } to { transform: translateX(350%); } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img class="mark" src="../resources/icon.png" alt="" />
+      <h1>正在启动 Harness</h1>
+      <p>首次启动可能需要几秒钟，请稍候。</p>
+      <div class="bar"></div>
+    </main>
+  </body>
+</html>

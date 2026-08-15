@@ -1,0 +1,114 @@
+name: Build desktop packages
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  windows-x64:
+    runs-on: windows-2022
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.19.0
+          cache: npm
+
+      - name: Install build dependencies
+        run: npm ci
+
+      - name: Prepare bundled runtime
+        run: npm run prepare:runtime
+
+      - name: Build Windows installer
+        run: npm run build:win
+
+      - name: Smoke-test packaged app
+        run: npm run smoke:packaged
+
+      - name: Upload Windows package
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: |
+            dist/Harness-Desktop-*-x64-Setup.exe
+            dist/Harness-Desktop-*-x64-Setup.exe.blockmap
+          if-no-files-found: error
+
+  macos:
+    name: macOS ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.19.0
+          cache: npm
+
+      - name: Install build dependencies
+        run: npm ci
+
+      - name: Prepare bundled runtime
+        run: npm run prepare:runtime
+
+      - name: Build macOS icon
+        run: npm run icon:mac
+
+      - name: Build macOS DMG
+        run: npm run build:mac:${{ matrix.arch }}
+
+      - name: Smoke-test packaged app
+        run: npm run smoke:packaged
+
+      - name: Upload macOS package
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-${{ matrix.arch }}
+          path: dist/Harness-Desktop-*-macOS-${{ matrix.arch }}.dmg
+          if-no-files-found: error
+
+  draft-release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs:
+      - windows-x64
+      - macos
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download all packages
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Create or update draft release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" release-assets/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" release-assets/* \
+              --title "Harness Desktop $GITHUB_REF_NAME" \
+              --generate-notes \
+              --draft
+          fi

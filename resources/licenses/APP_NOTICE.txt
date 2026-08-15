@@ -1,0 +1,4 @@
+Harness Desktop is an unofficial desktop wrapper and is not endorsed by or affiliated with DeepSeek.
+
+DeepSeek Harness is copyright (c) 2026 DeepSeek and is used under the MIT License.
+The complete upstream MIT license and third-party notices are distributed alongside this application.

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Harness H application icon</title>
+  <rect x="52" y="52" width="920" height="920" rx="196" fill="#0A1030" />
+  <path
+    fill="#14D8E5"
+    d="M260 230 386 304v138h84l42-28 42 28h84V304l126-74v564l-126-74V582h-84l-42 28-42-28h-84v138l-126 74V230Z"
+  />
+  <path fill="#0A1030" d="m512 458 58 54-58 54-58-54 58-54Z" />
+  <path fill="#5638E8" d="m512 488 26 24-26 24-26-24 26-24Z" />
+</svg>
