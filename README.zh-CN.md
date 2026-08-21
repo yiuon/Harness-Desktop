@@ -28,7 +28,7 @@ Harness Desktop 内置 Node.js、pnpm 和 DeepSeek Harness。普通用户只需�
 
 ## 内置版本
 
-- DeepSeek Harness `0.1.0-rc.6`
+- DeepSeek Harness `0.1.0-rc.8`
 - Node.js `24.19.0` LTS
 - pnpm `11.7.0`
 - Electron `43.4.0`

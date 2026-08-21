@@ -8,7 +8,7 @@ $errLog = Join-Path $projectRoot '.cache\smoke-backend.err.log'
 $env:DSH_HOME = Join-Path $projectRoot '.cache\smoke-harness-home'
 $port = 31873
 
-$process = Start-Process -FilePath $runtime -ArgumentList @($dsh, 'web', '--host', '127.0.0.1', '--port', $port) -WorkingDirectory (Split-Path -Parent $projectRoot) -WindowStyle Hidden -RedirectStandardOutput $outLog -RedirectStandardError $errLog -PassThru
+$process = Start-Process -FilePath $runtime -ArgumentList @($dsh, 'web', '--host', '127.0.0.1', '--port', $port, '--no-open') -WorkingDirectory (Split-Path -Parent $projectRoot) -WindowStyle Hidden -RedirectStandardOutput $outLog -RedirectStandardError $errLog -PassThru
 try {
   $ready = $false
   for ($attempt = 0; $attempt -lt 60; $attempt++) {

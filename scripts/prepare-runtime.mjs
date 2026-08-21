@@ -16,8 +16,31 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const NODE_VERSION = 'v24.19.0';
-const HARNESS_VERSION = '0.1.0-rc.6';
+const HARNESS_VERSION = '0.1.0-rc.8';
 const PNPM_VERSION = '11.7.0';
+
+// Harness rc.8 publishes shared runtime interfaces as peer dependencies. npm's
+// peer solver expands this highly connected graph very slowly, so install the
+// required peers explicitly and use the legacy solver for a deterministic tree.
+const HARNESS_REQUIRED_PEERS = [
+  '@deepseek-ai/dsh-anonymous-user-id',
+  '@deepseek-ai/dsh-atomic-write',
+  '@deepseek-ai/dsh-bash-local',
+  '@deepseek-ai/dsh-code-runtime',
+  '@deepseek-ai/dsh-compaction',
+  '@deepseek-ai/dsh-fs',
+  '@deepseek-ai/dsh-invariants',
+  '@deepseek-ai/dsh-output-retention',
+  '@deepseek-ai/dsh-sandbox',
+  '@deepseek-ai/dsh-scope',
+  '@deepseek-ai/dsh-session-telemetry',
+  '@deepseek-ai/dsh-session-title-llm',
+  '@deepseek-ai/dsh-shell',
+  '@deepseek-ai/dsh-spill',
+  '@deepseek-ai/dsh-subagent-in-process-driver',
+  '@deepseek-ai/dsh-timeout',
+  '@deepseek-ai/dsh-workflow',
+];
 
 const scriptRoot = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.dirname(scriptRoot);
@@ -184,21 +207,34 @@ if (process.platform === 'win32') {
 const allowScripts = {
   [`@deepseek-ai/dsh-subprocess-local@${HARNESS_VERSION}`]: true,
   '@google/genai@1.52.0': true,
-  'koffi@3.1.4': true,
-  'node-pty@1.1.0': true,
+  'koffi@3.1.6': true,
+  'node-pty@1.2.0-beta.15': true,
   'protobufjs@7.6.5': true,
 };
+const harnessDependencies = Object.fromEntries([
+  ['@deepseek-ai/dsh', HARNESS_VERSION],
+  ['@deepseek-ai/cordis-plugin-group', '1.0.1'],
+  ...HARNESS_REQUIRED_PEERS.map((packageName) => [packageName, HARNESS_VERSION]),
+  ['react', '18.3.1'],
+  ['react-dom', '18.3.1'],
+]);
 await writeFile(
   path.join(harnessRoot, 'package.json'),
   `${JSON.stringify({
     private: true,
-    dependencies: { '@deepseek-ai/dsh': HARNESS_VERSION },
+    dependencies: harnessDependencies,
     allowScripts,
   }, null, 2)}\n`,
 );
 console.log(`Installing DeepSeek Harness ${HARNESS_VERSION} for ${platformName}-${architectureName}...`);
 const harnessInstallCommand = (await exists(path.join(harnessRoot, 'package-lock.json'))) ? 'ci' : 'install';
-await installWithPrivateNode(harnessRoot, [harnessInstallCommand, '--omit=dev', '--no-audit', '--no-fund']);
+await installWithPrivateNode(harnessRoot, [
+  harnessInstallCommand,
+  '--omit=dev',
+  '--no-audit',
+  '--no-fund',
+  '--legacy-peer-deps',
+]);
 await installWithPrivateNode(harnessRoot, ['rebuild', '--foreground-scripts']);
 
 console.log('Downloading upstream license notices...');

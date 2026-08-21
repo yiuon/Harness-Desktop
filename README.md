@@ -28,7 +28,7 @@ Current preview builds are unsigned. Windows SmartScreen and macOS Gatekeeper ma
 
 ## Included versions
 
-- DeepSeek Harness `0.1.0-rc.6`
+- DeepSeek Harness `0.1.0-rc.8`
 - Node.js `24.19.0` LTS
 - pnpm `11.7.0`
 - Electron `43.4.0`

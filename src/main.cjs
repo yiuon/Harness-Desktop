@@ -150,7 +150,7 @@ async function startHarness() {
 
   harnessProcess = spawn(
     runtime.node,
-    [runtime.dsh, 'web', '--host', '127.0.0.1', '--port', String(port)],
+    [runtime.dsh, 'web', '--host', '127.0.0.1', '--port', String(port), '--no-open'],
     {
       cwd: app.getPath('documents'),
       windowsHide: process.platform === 'win32',
