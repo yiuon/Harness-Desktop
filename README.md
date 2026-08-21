@@ -6,6 +6,8 @@ An unofficial desktop wrapper for [DeepSeek Harness](https://github.com/deepseek
 
 Harness Desktop bundles its own Node.js runtime, pnpm, and DeepSeek Harness. End users install one desktop application and do not need to install Node.js or npm separately. The Harness Web UI is served only on a random loopback address (`127.0.0.1`).
 
+The bundled DeepSeek provider advertises `deepseek-v4-flash-vision-exp` with text and image input support. Images are uploaded through the DeepSeek Files API, with an inline-image fallback provided by Harness.
+
 > This community project is not endorsed by or affiliated with DeepSeek. It uses an original application icon and does not use DeepSeek brand assets.
 
 ## Downloads
@@ -28,7 +30,7 @@ Current preview builds are unsigned. Windows SmartScreen and macOS Gatekeeper ma
 
 ## Included versions
 
-- DeepSeek Harness `0.1.0-rc.8`
+- DeepSeek Harness `0.1.1-rc.2`
 - Node.js `24.19.0` LTS
 - pnpm `11.7.0`
 - Electron `43.4.0`
@@ -72,7 +74,7 @@ The DMG is written to `dist/Harness-Desktop-<version>-macOS-<arch>.dmg`.
 
 The repository should contain the wrapper source, scripts, icon sources, license notices, and workflow files. Generated directories such as `node_modules/`, `vendor/`, and `dist/` are intentionally excluded from Git.
 
-The included GitHub Actions workflow builds Windows x64, macOS arm64, and macOS x64 packages. A `v*` tag creates a draft GitHub Release and attaches the compiled installers; it does not publish the draft automatically.
+The included GitHub Actions workflow builds and smoke-tests Windows x64, macOS arm64, and macOS x64 packages. A `v*` tag publishes a GitHub Release and attaches all compiled installers.
 
 ## Data and privacy
 

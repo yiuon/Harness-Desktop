@@ -6,6 +6,8 @@
 
 Harness Desktop 内置 Node.js、pnpm 和 DeepSeek Harness。普通用户只需安装一个桌面应用，无需另外安装 Node.js、npm 或 pnpm。Harness Web UI 仅运行在随机的本机回环地址（`127.0.0.1`）。
 
+内置 DeepSeek 服务商已将 `deepseek-v4-flash-vision-exp` 声明为支持文本和图片输入。图片优先通过 DeepSeek Files API 上传，并由 Harness 提供内联图片回退。
+
 > 本项目为社区非官方项目，与 DeepSeek 无隶属或背书关系。客户端使用原创图标，不包含 DeepSeek 品牌素材。
 
 ## 下载
@@ -28,7 +30,7 @@ Harness Desktop 内置 Node.js、pnpm 和 DeepSeek Harness。普通用户只需�
 
 ## 内置版本
 
-- DeepSeek Harness `0.1.0-rc.8`
+- DeepSeek Harness `0.1.1-rc.2`
 - Node.js `24.19.0` LTS
 - pnpm `11.7.0`
 - Electron `43.4.0`
@@ -72,7 +74,7 @@ DMG 输出到 `dist/Harness-Desktop-<version>-macOS-<arch>.dmg`。
 
 GitHub 仓库应包含桌面包装层源代码、构建脚本、图标源文件、许可证说明和工作流文件。`node_modules/`、`vendor/` 和 `dist/` 等生成目录不会提交到 Git。
 
-项目内置的 GitHub Actions 会分别构建 Windows x64、macOS arm64 和 macOS x64 安装包。推送 `v*` 标签后，工作流会创建一个 GitHub Release 草稿并上传所有安装文件，但不会自动公开发布草稿。
+项目内置的 GitHub Actions 会分别构建并验证 Windows x64、macOS arm64 和 macOS x64 安装包。推送 `v*` 标签后，工作流会公开发布 GitHub Release 并上传全部安装文件。
 
 ## 数据与隐私
 

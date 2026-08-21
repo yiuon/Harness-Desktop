@@ -16,10 +16,11 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const NODE_VERSION = 'v24.19.0';
-const HARNESS_VERSION = '0.1.0-rc.8';
+const HARNESS_VERSION = '0.1.1-rc.2';
 const PNPM_VERSION = '11.7.0';
+const NPM_REGISTRY = 'https://registry.npmjs.org';
 
-// Harness rc.8 publishes shared runtime interfaces as peer dependencies. npm's
+// Harness publishes shared runtime interfaces as peer dependencies. npm's
 // peer solver expands this highly connected graph very slowly, so install the
 // required peers explicitly and use the legacy solver for a deterministic tree.
 const HARNESS_REQUIRED_PEERS = [
@@ -227,23 +228,24 @@ await writeFile(
   }, null, 2)}\n`,
 );
 console.log(`Installing DeepSeek Harness ${HARNESS_VERSION} for ${platformName}-${architectureName}...`);
-const harnessInstallCommand = (await exists(path.join(harnessRoot, 'package-lock.json'))) ? 'ci' : 'install';
 await installWithPrivateNode(harnessRoot, [
-  harnessInstallCommand,
+  'install',
   '--omit=dev',
   '--no-audit',
   '--no-fund',
   '--legacy-peer-deps',
+  `--registry=${NPM_REGISTRY}`,
 ]);
 await installWithPrivateNode(harnessRoot, ['rebuild', '--foreground-scripts']);
 
 console.log('Downloading upstream license notices...');
+const harnessSource = `https://cdn.jsdelivr.net/gh/deepseek-ai/deepseek-harness@dsh-v${HARNESS_VERSION}`;
 await download(
-  'https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/LICENSE',
+  `${harnessSource}/LICENSE`,
   path.join(licensesRoot, 'DeepSeek-Harness-MIT.txt'),
 );
 await download(
-  'https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/THIRD_PARTY_NOTICES.md',
+  `${harnessSource}/THIRD_PARTY_NOTICES.md`,
   path.join(licensesRoot, 'THIRD_PARTY_NOTICES.md'),
 );
 
